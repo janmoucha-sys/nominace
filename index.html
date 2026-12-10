@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nominace na utkání</title>
+<meta name="claude:search" content="Aplikace pro sestavení nominace basketbalového týmu na utkání. Dvanáct nominačních míst nahoře a třináct míst zbytku kádru dole, ke každému pozice (PG, G, F, B) a jméno hráče. Hráče lze přetahovat mezi místy, hotovou nominaci zkopírovat jako text nebo stáhnout jako obrázek PNG. Červeno-bílý vzhled klubu BK VIVIDBOOKS Pardubice.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4OTYiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgODk2IDUxMiI+PHJlY3Qgd2lkdGg9Ijg5NiIgaGVpZ2h0PSI1MTIiIGZpbGw9IiNFMzA3MTMiLz48cGF0aCBmaWxsPSIjZmZmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yNDIuNyA0MzAuN0MyNDMuMSA0MzAuMCAyNDkuMSA0MjMuMCAyNTYuMCA0MTUuMEMyODguMCAzNzguNCAzNDEuOCAzMTYuOCAzNDcuMiAzMTAuN0MzNTAuNSAzMDcuMCAzNjQuMyAyOTEuMiAzNzcuOSAyNzUuN0MzOTEuNCAyNjAuMSA0MTYuMiAyMzEuNyA0MzMuMCAyMTIuNkM0NDkuOCAxOTMuNCA0NjMuOSAxNzcuMSA0NjQuMyAxNzYuNEM0NjUuMCAxNzUuMiA0NjMuMyAxNzUuMCA0NTUuMSAxNzUuMEw0NDUuMSAxNzUuMEw0MzcuOCAxODMuM0MzOTcuMCAyMjkuOCAzNzMuOSAyNTQuOSAzNzAuOSAyNTUuOUMzNjcuNiAyNTcuMCAzMjEuNiAyNTcuNSAzMTguNyAyNTYuNEMzMTcuNSAyNTYuMCAzMTcuOSAyNTIuOCAzMjEuMSAyMzcuMkMzMjMuMiAyMjYuOSAzMjguNSAyMDAuOSAzMzIuOSAxNzkuNUwzNDAuOSAxNDAuNUwzMzguNyAxMzguMkMzMzcuNSAxMzYuOSAzMjQuOSAxMjUuMiAzMTAuNiAxMTIuMkwyODQuOCA4OC41TDI5OC4xIDg4LjJDMzA1LjUgODguMSAzNjAuOCA4OC4xIDQyMS4wIDg4LjNDNTI2LjUgODguNiA1MzAuOSA4OC43IDU0MS4wIDkwLjdDNTc0LjMgOTcuMiA1OTYuNSAxMTIuMyA2MDUuNyAxMzQuNUM2MTcuOSAxNjQuMSA2MDQuNyAyMTQuMyA1NzkuNiAyMzMuOUw1NzYuNCAyMzYuNEw1ODAuOCAyNDQuOUM1ODguMSAyNTkuNCA1ODkuNSAyNzIuOSA1ODUuOSAyOTQuMUM1NzYuMyAzNTAuOSA1NTAuNyAzNzUuNSA0OTUuNiAzODAuOUM0ODkuMSAzODEuNiA0NTkuMyAzODIuMCA0MjIuNSAzODIuMEwzNjAuNCAzODIuMEwzMTkuNSAzOTkuNkMyNjkuOSA0MjAuOCAyNDEuNyA0MzIuMiAyNDIuNyA0MzAuN1pNMzE3LjkgMzkwLjBMMzU5LjggMzcyLjFMNDMxLjcgMzcxLjdDNTAwLjcgMzcxLjQgNTAzLjkgMzcxLjMgNTEyLjYgMzY5LjNDNTQ0LjcgMzYxLjcgNTYzLjYgMzQzLjkgNTcyLjMgMzEzLjBDNTgxLjcgMjc5LjYgNTc5LjUgMjU0LjMgNTY1LjkgMjM5LjVDNTYxLjEgMjM0LjMgNTYxLjEgMjM0LjUgNTY2LjIgMjMxLjlDNTc3LjQgMjI2LjMgNTkwLjYgMjA4LjQgNTk1LjkgMTkyLjBDNjA5LjYgMTQ5LjQgNTk2LjIgMTE4LjQgNTU4LjMgMTA1LjBDNTM3LjMgOTcuNiA1NDAuMiA5Ny43IDQxOC4wIDk3LjNMMzA4LjUgOTYuOUwzMTEuNSAxMDAuMEMzMTMuMiAxMDEuOCAzMjIuNSAxMTAuNCAzMzIuMiAxMTkuMkMzNDEuOSAxMjguMCAzNTAuMSAxMzUuOCAzNTAuNCAxMzYuNkMzNTAuNyAxMzcuNCAzNDcuOCAxNTMuNCAzNDMuOSAxNzIuM0MzNDAuMSAxOTEuMSAzMzUuMyAyMTQuMyAzMzMuNCAyMjMuN0MzMzEuNSAyMzMuMiAzMzAuMCAyNDIuMiAzMzAuMiAyNDMuN0wzMzAuNSAyNDYuNUwzNDkuNiAyNDYuOEwzNjguNiAyNDcuMEw0MDQuNiAyMDYuNUw0NDAuNSAxNjYuMUw0NjAuNCAxNjYuM0M0NzcuNSAxNjYuNSA0ODAuNCAxNjYuNyA0ODEuMyAxNjguMUM0ODIuNiAxNzAuMiA0ODcuNCAxNjQuNSA0MTkuNyAyNDIuMEMzNTcuMCAzMTMuNyAyNzguNiA0MDMuNCAyNzYuMiA0MDYuMkMyNzUuNCA0MDcuMiAyNzUuMCA0MDguMCAyNzUuNCA0MDguMEMyNzUuNyA0MDguMCAyOTQuOSAzOTkuOSAzMTcuOSAzOTAuMFpNNDMyLjEgMzA1LjFDNDMyLjkgMzA0LjAgNDQwLjcgMjkzLjggNDQ5LjUgMjgyLjVMNDY1LjUgMjYyLjBMNDgwLjAgMjYyLjBDNTA2LjkgMjYyLjAgNTExLjYgMjY2LjAgNTA3LjEgMjg1LjNDNTAyLjQgMzA1LjQgNTAwLjIgMzA2LjQgNDYwLjYgMzA2LjhDNDMwLjcgMzA3LjEgNDMwLjcgMzA3LjEgNDMyLjEgMzA1LjFaTTQ5My42IDI5My44QzQ5Ny4xIDI5MC4zIDUwMC41IDI3Ni4xIDQ5OC41IDI3My4zQzQ5Ni42IDI3MC43IDQ3Mi4yIDI3MC4wIDQ2OS43IDI3Mi40QzQ2Ny4yIDI3NS4wIDQ1MS4wIDI5NS44IDQ1MS4wIDI5Ni41QzQ1MS4wIDI5Ni44IDQ2MC4wIDI5Ny4wIDQ3MS4wIDI5Ni44TDQ5MS4wIDI5Ni41TDQ5My42IDI5My44WiIvPjwvc3ZnPg==">
+<style>
+/* Plán: červená z loga #E30713, bílá, černá. Layout: hlavička s logem, ovládací lišta, mřížka karet (12 nominace + 13 zbytek). */
+:root{
+  --red:#E30713;
+  --red-dark:#B5050F;
+  --ink:#1A1A1A;
+  --muted:#6B6B6B;
+  --line:#E3E3E3;
+  --page:#F4F4F4;
+  --card:#FFFFFF;
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--red);color:#fff;overflow:hidden}
+.hero-in{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:20px}
+.hero img{display:block;width:240px;height:104px;object-fit:cover;object-position:center;flex:none}
+.hero h1{margin:0;font-size:clamp(26px,5vw,44px);line-height:1;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.02em;text-wrap:balance}
+.hero p{margin:6px 0 0;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+@media (max-width:520px){.hero img{width:150px;height:66px}.hero-in{gap:8px}}
+</style>
+<header class="hero">
+  <div class="hero-in">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4OTYiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgODk2IDUxMiI+PHJlY3Qgd2lkdGg9Ijg5NiIgaGVpZ2h0PSI1MTIiIGZpbGw9IiNFMzA3MTMiLz48cGF0aCBmaWxsPSIjZmZmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yNDIuNyA0MzAuN0MyNDMuMSA0MzAuMCAyNDkuMSA0MjMuMCAyNTYuMCA0MTUuMEMyODguMCAzNzguNCAzNDEuOCAzMTYuOCAzNDcuMiAzMTAuN0MzNTAuNSAzMDcuMCAzNjQuMyAyOTEuMiAzNzcuOSAyNzUuN0MzOTEuNCAyNjAuMSA0MTYuMiAyMzEuNyA0MzMuMCAyMTIuNkM0NDkuOCAxOTMuNCA0NjMuOSAxNzcuMSA0NjQuMyAxNzYuNEM0NjUuMCAxNzUuMiA0NjMuMyAxNzUuMCA0NTUuMSAxNzUuMEw0NDUuMSAxNzUuMEw0MzcuOCAxODMuM0MzOTcuMCAyMjkuOCAzNzMuOSAyNTQuOSAzNzAuOSAyNTUuOUMzNjcuNiAyNTcuMCAzMjEuNiAyNTcuNSAzMTguNyAyNTYuNEMzMTcuNSAyNTYuMCAzMTcuOSAyNTIuOCAzMjEuMSAyMzcuMkMzMjMuMiAyMjYuOSAzMjguNSAyMDAuOSAzMzIuOSAxNzkuNUwzNDAuOSAxNDAuNUwzMzguNyAxMzguMkMzMzcuNSAxMzYuOSAzMjQuOSAxMjUuMiAzMTAuNiAxMTIuMkwyODQuOCA4OC41TDI5OC4xIDg4LjJDMzA1LjUgODguMSAzNjAuOCA4OC4xIDQyMS4wIDg4LjNDNTI2LjUgODguNiA1MzAuOSA4OC43IDU0MS4wIDkwLjdDNTc0LjMgOTcuMiA1OTYuNSAxMTIuMyA2MDUuNyAxMzQuNUM2MTcuOSAxNjQuMSA2MDQuNyAyMTQuMyA1NzkuNiAyMzMuOUw1NzYuNCAyMzYuNEw1ODAuOCAyNDQuOUM1ODguMSAyNTkuNCA1ODkuNSAyNzIuOSA1ODUuOSAyOTQuMUM1NzYuMyAzNTAuOSA1NTAuNyAzNzUuNSA0OTUuNiAzODAuOUM0ODkuMSAzODEuNiA0NTkuMyAzODIuMCA0MjIuNSAzODIuMEwzNjAuNCAzODIuMEwzMTkuNSAzOTkuNkMyNjkuOSA0MjAuOCAyNDEuNyA0MzIuMiAyNDIuNyA0MzAuN1pNMzE3LjkgMzkwLjBMMzU5LjggMzcyLjFMNDMxLjcgMzcxLjdDNTAwLjcgMzcxLjQgNTAzLjkgMzcxLjMgNTEyLjYgMzY5LjNDNTQ0LjcgMzYxLjcgNTYzLjYgMzQzLjkgNTcyLjMgMzEzLjBDNTgxLjcgMjc5LjYgNTc5LjUgMjU0LjMgNTY1LjkgMjM5LjVDNTYxLjEgMjM0LjMgNTYxLjEgMjM0LjUgNTY2LjIgMjMxLjlDNTc3LjQgMjI2LjMgNTkwLjYgMjA4LjQgNTk1LjkgMTkyLjBDNjA5LjYgMTQ5LjQgNTk2LjIgMTE4LjQgNTU4LjMgMTA1LjBDNTM3LjMgOTcuNiA1NDAuMiA5Ny43IDQxOC4wIDk3LjNMMzA4LjUgOTYuOUwzMTEuNSAxMDAuMEMzMTMuMiAxMDEuOCAzMjIuNSAxMTAuNCAzMzIuMiAxMTkuMkMzNDEuOSAxMjguMCAzNTAuMSAxMzUuOCAzNTAuNCAxMzYuNkMzNTAuNyAxMzcuNCAzNDcuOCAxNTMuNCAzNDMuOSAxNzIuM0MzNDAuMSAxOTEuMSAzMzUuMyAyMTQuMyAzMzMuNCAyMjMuN0MzMzEuNSAyMzMuMiAzMzAuMCAyNDIuMiAzMzAuMiAyNDMuN0wzMzAuNSAyNDYuNUwzNDkuNiAyNDYuOEwzNjguNiAyNDcuMEw0MDQuNiAyMDYuNUw0NDAuNSAxNjYuMUw0NjAuNCAxNjYuM0M0NzcuNSAxNjYuNSA0ODAuNCAxNjYuNyA0ODEuMyAxNjguMUM0ODIuNiAxNzAuMiA0ODcuNCAxNjQuNSA0MTkuNyAyNDIuMEMzNTcuMCAzMTMuNyAyNzguNiA0MDMuNCAyNzYuMiA0MDYuMkMyNzUuNCA0MDcuMiAyNzUuMCA0MDguMCAyNzUuNCA0MDguMEMyNzUuNyA0MDguMCAyOTQuOSAzOTkuOSAzMTcuOSAzOTAuMFpNNDMyLjEgMzA1LjFDNDMyLjkgMzA0LjAgNDQwLjcgMjkzLjggNDQ5LjUgMjgyLjVMNDY1LjUgMjYyLjBMNDgwLjAgMjYyLjBDNTA2LjkgMjYyLjAgNTExLjYgMjY2LjAgNTA3LjEgMjg1LjNDNTAyLjQgMzA1LjQgNTAwLjIgMzA2LjQgNDYwLjYgMzA2LjhDNDMwLjcgMzA3LjEgNDMwLjcgMzA3LjEgNDMyLjEgMzA1LjFaTTQ5My42IDI5My44QzQ5Ny4xIDI5MC4zIDUwMC41IDI3Ni4xIDQ5OC41IDI3My4zQzQ5Ni42IDI3MC43IDQ3Mi4yIDI3MC4wIDQ2OS43IDI3Mi40QzQ2Ny4yIDI3NS4wIDQ1MS4wIDI5NS44IDQ1MS4wIDI5Ni41QzQ1MS4wIDI5Ni44IDQ2MC4wIDI5Ny4wIDQ3MS4wIDI5Ni44TDQ5MS4wIDI5Ni41TDQ5My42IDI5My44WiIvPjwvc3ZnPg==" alt="Logo BK VIVIDBOOKS Pardubice" width="240" height="104">
+    <div>
+      <h1>Nominace na utkání</h1>
+      <p>BK VIVIDBOOKS Pardubice</p>
+    </div>
+  </div>
+</header>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-direction:column;gap:20px}
+.panel{background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);padding:16px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.field input{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;min-width:0;width:100%}
+.field input:focus{border-color:var(--red);outline-offset:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.count{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 16px;font-weight:800;font-variant-numeric:tabular-nums;border:2px solid var(--red);color:var(--red);background:#fff}
+.count.full{background:var(--ink);border-color:var(--ink);color:#fff}
+.spacer{flex:1 1 20px}
+.btn{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btn.danger{border-color:var(--line);color:var(--muted)}
+.btn.danger:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn.danger.armed{background:var(--red);border-color:var(--red);color:#fff}
+</style>
+<main>
+  <section class="panel" aria-label="Údaje o utkání">
+    <div class="meta">
+      <div class="field"><label for="opp">Soupeř</label><input id="opp" type="text" maxlength="60" autocomplete="off" placeholder="např. Sršni Photomate Písek"></div>
+      <div class="field"><label for="date">Datum</label><input id="date" type="date"></div>
+      <div class="field"><label for="place">Místo</label><input id="place" type="text" maxlength="60" autocomplete="off" placeholder="např. enteria arena"></div>
+    </div>
+  </section>
+
+  <section class="bar" aria-label="Ovládání">
+    <span class="count" id="count" role="status">Nominováno: 0 / 12</span>
+    <span class="spacer"></span>
+    <button class="btn" id="btnCopy" type="button">Kopírovat jako text</button>
+    <button class="btn primary" id="btnPng" type="button">Náhled a export</button>
+    <button class="btn danger" id="btnClear" type="button">Vymazat vše</button>
+  </section>
+
+<style>
+.sec-title{display:flex;align-items:baseline;gap:12px;margin:0 0 10px;font-size:22px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.03em}
+.sec-title small{font-size:13px;font-weight:600;font-style:normal;letter-spacing:.06em;color:var(--muted)}
+.sec-title.red{color:var(--red)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#gridTop{--r2:6;--r3:4}
+#gridRest{--r2:7;--r3:5}
+/* sloty se řadí po sloupcích: 1-4 / 5-8 / 9-12 */
+@media (min-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(var(--r2),auto)}}
+@media (min-width:1060px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(var(--r3),auto)}}
+.slot{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:8px 10px 8px 4px;border:1.5px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.05);position:relative;transition:box-shadow .15s,border-color .15s}
+.slot.nom{border-left:6px solid var(--red)}
+.slot.over{border-color:var(--red);box-shadow:0 0 0 3px rgba(227,7,19,.25)}
+.slot.dragging{opacity:.35}
+.handle{display:flex;align-items:center;gap:4px;padding:6px 4px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:var(--muted);flex:none;border-radius:8px}
+.handle:hover{color:var(--ink)}
+.handle svg{width:14px;height:20px;display:block}
+.numwrap{display:flex;align-items:baseline;flex:none;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums;font-size:18px;color:var(--muted);cursor:text}
+.slot.nom .numwrap{color:var(--red)}
+.numwrap .hash{margin-right:1px}
+.numin{width:28px;border:0;border-bottom:2px solid var(--line);background:transparent;padding:4px 0;font:inherit;color:inherit;border-radius:0;min-width:0}
+.numin:focus{border-bottom-color:var(--red);outline:none}
+.numin::placeholder{color:#C4C4C4;font-weight:400}
+.pos{appearance:none;-webkit-appearance:none;border:0;border-radius:8px;padding:8px 22px 8px 10px;font-weight:800;letter-spacing:.04em;cursor:pointer;background:#EEE;color:var(--ink);width:64px;flex:none;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 13px) 55%,calc(100% - 8px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.pos[data-pos="PG"]{background-color:var(--red);color:#fff}
+.pos[data-pos="G"]{background-color:var(--ink);color:#fff}
+.pos[data-pos="F"]{background-color:#6B6B6B;color:#fff}
+.pos[data-pos="B"]{background-color:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.pos option{color:#000;background:#fff}
+.name{flex:1;min-width:0;border:0;border-bottom:2px solid var(--line);background:transparent;padding:8px 4px;font-weight:600;font-size:17px;border-radius:0}
+.name:focus{border-bottom-color:var(--red);outline:none}
+.name::placeholder{color:#B5B5B5;font-weight:400}
+.ghost{position:fixed;z-index:50;pointer-events:none;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--red);border-radius:12px;padding:10px 16px;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.28);transform:rotate(-1.5deg)}
+.ghost b{color:var(--red);font-style:italic}
+.staffgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media (min-width:680px){.staffgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.staff{display:flex;flex-direction:column;background:var(--card);border-radius:12px;padding:8px 14px 2px;border:1.5px solid var(--line);border-left:6px solid var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.staff label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.staff .name{padding:4px 0 7px;width:100%}
+.hint{margin:10px 2px 0;font-size:13px;color:var(--muted)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 10px}
+.sec-head .sec-title{margin:0}
+.sortbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.chip{white-space:nowrap;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:none;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+.move{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;transition:background .15s,color .15s,border-color .15s}
+.move svg{width:18px;height:18px;display:block}
+.move.down{border:2px solid var(--line);background:#fff;color:var(--muted)}
+.move.down:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+.move.up{border:2px solid var(--red);background:var(--red);color:#fff}
+.move.up:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.move.off{visibility:hidden}
+</style>
+  <section aria-labelledby="h-nom">
+    <div class="sec-head">
+      <h2 class="sec-title red" id="h-nom">Nominace <small>12 hráčů na utkání</small></h2>
+      <div class="sortbar" role="group" aria-label="Řazení nominace">Řadit <button class="chip" type="button" data-sec="top" data-sort="alpha">Abecedně</button><button class="chip" type="button" data-sec="top" data-sort="pos">Podle pozice</button><button class="chip" type="button" data-sec="top" data-sort="num">Podle čísla</button></div>
+    </div>
+    <div class="grid" id="gridTop"></div>
+  </section>
+  <section aria-labelledby="h-staff">
+    <div class="sec-head"><h2 class="sec-title" id="h-staff">Realizační tým <small>na lavičce</small></h2></div>
+    <div class="staffgrid">
+      <div class="staff"><label for="staff0">Hlavní trenér</label><input class="name" id="staff0" type="text" maxlength="40" autocomplete="off" placeholder="Jméno trenéra"></div>
+      <div class="staff"><label for="staff1">1. asistent</label><input class="name" id="staff1" type="text" maxlength="40" autocomplete="off" placeholder="Jméno asistenta"></div>
+      <div class="staff"><label for="staff2">2. asistent</label><input class="name" id="staff2" type="text" maxlength="40" autocomplete="off" placeholder="Jméno asistenta"></div>
+    </div>
+  </section>
+  <section aria-labelledby="h-rest">
+    <div class="sec-head">
+      <h2 class="sec-title" id="h-rest">Zbytek kádru <small>13 míst</small></h2>
+      <div class="sortbar" role="group" aria-label="Řazení zbytku kádru">Řadit <button class="chip" type="button" data-sec="rest" data-sort="alpha">Abecedně</button><button class="chip" type="button" data-sec="rest" data-sort="pos">Podle pozice</button><button class="chip" type="button" data-sec="rest" data-sort="num">Podle čísla</button></div>
+    </div>
+    <div class="grid" id="gridRest"></div>
+    <p class="hint">Hráče přesuneš tažením za šedé tečky vlevo, přetažení na obsazené místo oba prohodí. Šipka vpravo hráče vyřadí z nominace, respektive ho do ní přidá.</p>
+  </section>
+</main>
+
+<style>
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast{display:flex;align-items:center;gap:14px}
+.toast.on{opacity:1;pointer-events:auto}
+.toast button{background:none;border:0;color:#fff;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:70;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.modal-box{background:#fff;border-radius:14px;max-width:620px;width:100%;max-height:100%;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.modal-box img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 210px);max-height:calc(100dvh - 210px);margin:0 auto;border-radius:8px;border:1px solid var(--line)}
+.modal-box p{margin:0;font-size:13px;color:var(--muted)}
+.modal-title{margin:0;font-size:20px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.03em;color:var(--red)}
+.modal-actions{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Náhled exportu">
+  <div class="modal-box">
+    <h3 class="modal-title">Náhled exportu</h3>
+    <img id="modalImg" alt="Náhled nominace">
+    <div class="modal-actions">
+      <button class="btn primary" id="modalSave" type="button">Stáhnout PNG</button>
+      <button class="btn primary" id="modalPdf" type="button">Stáhnout PDF</button>
+      <button class="btn" id="modalClose" type="button">Zavřít</button>
+    </div>
+    <p>Obrázek jde uložit i dlouhým stisknutím (telefon) nebo pravým tlačítkem myši.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY="bkp-nominace-v1", N=25, TOP=12, POS=["PG","G","F","B"];
+  var LOGO_SRC=document.querySelector(".hero img").src;
+
+  /* ---------- stav ---------- */
+  function blank(){
+    var s=[]; for(var i=0;i<N;i++) s.push({pos:"",name:"",num:""});
+    return {slots:s,meta:{opp:"",date:"",place:""},staff:["","",""]};
+  }
+  function load(){
+    try{
+      var s=JSON.parse(localStorage.getItem(KEY));
+      if(s && Array.isArray(s.slots) && s.slots.length===N && s.meta){
+        s.slots=s.slots.map(function(x){ return {pos:x.pos||"",name:x.name||"",num:x.num||""}; });
+        s.staff=(Array.isArray(s.staff)&&s.staff.length===3)?s.staff.map(function(v){ return String(v||""); }):["","",""];
+        return s;
+      }
+    }catch(e){}
+    return null;
+  }
+  var state=load()||blank();
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+
+  /* ---------- sloty ---------- */
+  var refs=[];
+  var gridTop=document.getElementById("gridTop"), gridRest=document.getElementById("gridRest");
+  var GRIP='<svg viewBox="0 0 14 20" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="4" r="1.8"/><circle cx="10.5" cy="4" r="1.8"/><circle cx="3.5" cy="10" r="1.8"/><circle cx="10.5" cy="10" r="1.8"/><circle cx="3.5" cy="16" r="1.8"/><circle cx="10.5" cy="16" r="1.8"/></svg>';
+
+  function buildSlot(i){
+    var el=document.createElement("div");
+    el.className="slot"+(i<TOP?" nom":"");
+    el.dataset.i=i;
+
+    var handle=document.createElement("div");
+    handle.className="handle";
+    handle.title="Přetáhnout";
+    handle.innerHTML=GRIP;
+
+    var nw=document.createElement("label");
+    nw.className="numwrap";
+    nw.innerHTML='<span class="hash" aria-hidden="true">#</span>';
+    var num=document.createElement("input");
+    num.className="numin"; num.id="num"+i; num.type="text"; num.inputMode="numeric";
+    num.maxLength=2; num.autocomplete="off"; num.placeholder="–";
+    num.setAttribute("aria-label","Číslo hráče, místo "+(i+1));
+    nw.appendChild(num);
+
+    var sel=document.createElement("select");
+    sel.className="pos";
+    sel.id="pos"+i;
+    sel.setAttribute("aria-label","Pozice hráče "+(i+1));
+    var o0=document.createElement("option"); o0.value=""; o0.textContent="–"; sel.appendChild(o0);
+    POS.forEach(function(p){ var o=document.createElement("option"); o.value=p; o.textContent=p; sel.appendChild(o); });
+
+    var inp=document.createElement("input");
+    inp.className="name";
+    inp.id="name"+i;
+    inp.type="text";
+    inp.maxLength=40;
+    inp.autocomplete="off";
+    inp.placeholder="Jméno hráče";
+    inp.setAttribute("aria-label","Jméno hráče "+(i+1));
+    inp.enterKeyHint="next";
+
+    var mv=document.createElement("button");
+    mv.type="button";
+    mv.className="move "+(i<TOP?"down":"up");
+    mv.innerHTML=(i<TOP
+      ?'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 12l7 7 7-7"/></svg>'
+      :'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5 12l7-7 7 7"/></svg>');
+    mv.title=i<TOP?"Vyřadit z nominace (přesunout do zbytku kádru)":"Přesunout do nominace";
+    mv.setAttribute("aria-label",mv.title);
+    mv.addEventListener("click",function(){ if(i<TOP) moveDown(i); else moveUp(i); });
+
+    el.appendChild(handle); el.appendChild(nw); el.appendChild(sel); el.appendChild(inp); el.appendChild(mv);
+    (i<TOP?gridTop:gridRest).appendChild(el);
+    refs[i]={el:el,handle:handle,num:num,sel:sel,inp:inp,mv:mv};
+
+    sel.addEventListener("change",function(){
+      state.slots[i].pos=sel.value; sel.dataset.pos=sel.value; save(); updateCount();
+    });
+    num.addEventListener("input",function(){
+      var v=num.value.replace(/\D/g,"").slice(0,2);
+      if(v!==num.value) num.value=v;
+      state.slots[i].num=v; save(); updateCount();
+    });
+    num.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); inp.focus(); } });
+    inp.addEventListener("input",function(){
+      state.slots[i].name=inp.value; save(); updateCount();
+    });
+    inp.addEventListener("keydown",function(e){
+      if(e.key==="Enter"){ e.preventDefault(); var nx=refs[i+1]; if(nx) nx.inp.focus(); else inp.blur(); }
+    });
+    handle.addEventListener("pointerdown",function(e){ startDrag(e,i); });
+  }
+  for(var k=0;k<N;k++) buildSlot(k);
+
+  function syncDom(){
+    for(var i=0;i<N;i++){
+      refs[i].num.value=state.slots[i].num||"";
+      refs[i].sel.value=state.slots[i].pos;
+      refs[i].sel.dataset.pos=state.slots[i].pos;
+      refs[i].inp.value=state.slots[i].name;
+    }
+    updateCount();
+  }
+
+  var countEl=document.getElementById("count");
+  function updateCount(){
+    var n=0; for(var i=0;i<TOP;i++) if(state.slots[i].name.trim()) n++;
+    countEl.textContent="Nominováno: "+n+" / "+TOP+(n===TOP?" ✓":"");
+    countEl.classList.toggle("full",n===TOP);
+    for(var j=0;j<N;j++){
+      var empty=isEmpty(state.slots[j]);
+      refs[j].mv.classList.toggle("off",empty);
+      refs[j].mv.disabled=empty;
+      refs[j].mv.tabIndex=empty?-1:0;
+    }
+  }
+
+  /* ---------- údaje o utkání ---------- */
+  var metaIds=["opp","date","place"];
+  metaIds.forEach(function(id){
+    var el=document.getElementById(id);
+    el.value=state.meta[id]||"";
+    el.addEventListener("input",function(){ state.meta[id]=el.value; save(); });
+  });
+  function syncMeta(){
+    metaIds.forEach(function(id){ document.getElementById(id).value=state.meta[id]||""; });
+    for(var k=0;k<3;k++) document.getElementById("staff"+k).value=state.staff[k]||"";
+  }
+  [0,1,2].forEach(function(k){
+    var el=document.getElementById("staff"+k);
+    el.value=state.staff[k]||"";
+    el.addEventListener("input",function(){ state.staff[k]=el.value; save(); });
+    el.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); var nx=document.getElementById("staff"+(k+1)); if(nx) nx.focus(); else el.blur(); } });
+  });
+
+  syncDom();
+
+  /* ---------- drag and drop (myš i dotyk) ---------- */
+  var drag=null;
+  function startDrag(e,i){
+    if(drag) return;
+    if(e.pointerType==="mouse" && e.button!==0) return;
+    e.preventDefault();
+    var h=refs[i].handle;
+    try{ h.setPointerCapture(e.pointerId); }catch(err){}
+    var s=state.slots[i];
+    var ghost=document.createElement("div");
+    ghost.className="ghost";
+    var b=document.createElement("b"); b.textContent=s.num?"#"+s.num:"•";
+    var t=document.createElement("span"); t.textContent=((s.pos?s.pos+"  ":"")+(s.name||"(prázdné místo)"));
+    ghost.appendChild(b); ghost.appendChild(t);
+    document.body.appendChild(ghost);
+    refs[i].el.classList.add("dragging");
+    drag={from:i,ghost:ghost,x:e.clientX,y:e.clientY,target:null,pid:e.pointerId,handle:h};
+    moveGhost();
+    h.addEventListener("pointermove",onMove);
+    h.addEventListener("pointerup",onUp);
+    h.addEventListener("pointercancel",onCancel);
+    requestAnimationFrame(tick);
+  }
+  function moveGhost(){
+    drag.ghost.style.left=(drag.x+12)+"px";
+    drag.ghost.style.top=(drag.y-20)+"px";
+  }
+  function updateTarget(){
+    var hit=document.elementFromPoint(drag.x,drag.y);
+    var t=hit&&hit.closest?hit.closest(".slot"):null;
+    var idx=t?parseInt(t.dataset.i,10):null;
+    if(idx===drag.from) idx=null;
+    if(idx!==drag.target){
+      if(drag.target!==null) refs[drag.target].el.classList.remove("over");
+      if(idx!==null) refs[idx].el.classList.add("over");
+      drag.target=idx;
+    }
+  }
+  function onMove(e){ if(!drag) return; drag.x=e.clientX; drag.y=e.clientY; moveGhost(); updateTarget(); }
+  function tick(){
+    if(!drag) return;
+    if(drag.y<70) window.scrollBy(0,-14); else if(drag.y>window.innerHeight-70) window.scrollBy(0,14);
+    updateTarget();
+    requestAnimationFrame(tick);
+  }
+  function endDrag(){
+    var d=drag; drag=null;
+    d.handle.removeEventListener("pointermove",onMove);
+    d.handle.removeEventListener("pointerup",onUp);
+    d.handle.removeEventListener("pointercancel",onCancel);
+    try{ d.handle.releasePointerCapture(d.pid); }catch(err){}
+    d.ghost.remove();
+    refs[d.from].el.classList.remove("dragging");
+    if(d.target!==null) refs[d.target].el.classList.remove("over");
+    return d;
+  }
+  function onUp(){
+    if(!drag) return;
+    var d=endDrag();
+    if(d.target!==null){
+      var tmp=state.slots[d.from]; state.slots[d.from]=state.slots[d.target]; state.slots[d.target]=tmp;
+      save(); syncDom();
+    }
+  }
+  function onCancel(){ if(drag) endDrag(); }
+
+  /* ---------- pomocné ---------- */
+  var toastEl=document.getElementById("toast"), toastT=null;
+  function toast(msg,undo){
+    toastEl.textContent="";
+    var s=document.createElement("span"); s.textContent=msg; toastEl.appendChild(s);
+    if(undo){
+      var b=document.createElement("button"); b.type="button"; b.textContent="Vrátit";
+      b.addEventListener("click",function(){ toastEl.classList.remove("on"); undo(); });
+      toastEl.appendChild(b);
+    }
+    toastEl.classList.add("on");
+    clearTimeout(toastT); toastT=setTimeout(function(){ toastEl.classList.remove("on"); },undo?6000:2200);
+  }
+  function isEmpty(s){ return !s.name.trim() && !s.pos && !s.num; }
+  function snapshot(){ return JSON.stringify(state.slots); }
+  function undoTo(snap){ return function(){ state.slots=JSON.parse(snap); save(); syncDom(); toast("Vráceno zpět"); }; }
+  function firstFree(a,b){ for(var j=a;j<b;j++) if(isEmpty(state.slots[j])) return j; return -1; }
+  function moveDown(i){
+    var j=firstFree(TOP,N);
+    if(j<0){ toast("Zbytek kádru je plný."); return; }
+    var before=snapshot(), tmp=state.slots[i]; state.slots[i]=state.slots[j]; state.slots[j]=tmp;
+    save(); syncDom(); toast("Hráč přesunut do zbytku kádru",undoTo(before));
+  }
+  function moveUp(i){
+    var j=firstFree(0,TOP);
+    if(j<0){ toast("Nominace je plná (12 hráčů). Nejdřív někoho vyřaď."); return; }
+    var before=snapshot(), tmp=state.slots[i]; state.slots[i]=state.slots[j]; state.slots[j]=tmp;
+    save(); syncDom(); toast("Hráč přesunut do nominace",undoTo(before));
+  }
+
+  /* ---------- řazení ---------- */
+  var collator=new Intl.Collator("cs",{sensitivity:"base",numeric:true});
+  function grp(s){ return s.name.trim()?0:((s.pos||s.num)?1:2); }          // jméno / jen pozice / prázdné
+  function posIdx(s){ var k=POS.indexOf(s.pos); return k<0?POS.length:k; }
+  function sortSection(a,b,mode){
+    var before=snapshot();
+    var items=state.slots.slice(a,b);
+    items.sort(function(x,y){
+      var gx=grp(x), gy=grp(y);
+      if(mode==="alpha"){
+        if(gx!==gy) return gx-gy;
+        var c=collator.compare(x.name.trim(),y.name.trim());
+        return c||posIdx(x)-posIdx(y)||(+x.num||0)-(+y.num||0);
+      }
+      if(mode==="num"){
+        if((gx===2)!==(gy===2)) return gx===2?1:-1;
+        var hx=x.num!=="", hy=y.num!=="";
+        if(hx!==hy) return hx?-1:1;
+        if(hx && +x.num!==+y.num) return +x.num-+y.num;
+        return collator.compare(x.name.trim(),y.name.trim());
+      }
+      if((gx===2)!==(gy===2)) return gx===2?1:-1;
+      if(posIdx(x)!==posIdx(y)) return posIdx(x)-posIdx(y);
+      return collator.compare(x.name.trim(),y.name.trim());
+    });
+    for(var k=0;k<items.length;k++) state.slots[a+k]=items[k];
+    save(); syncDom();
+    toast((a===0?"Nominace seřazena":"Zbytek kádru seřazen")+(mode==="alpha"?" abecedně":(mode==="num"?" podle čísla":" podle pozice")),undoTo(before));
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(btn){
+    btn.addEventListener("click",function(){
+      var top=btn.dataset.sec==="top";
+      sortSection(top?0:TOP,top?TOP:N,btn.dataset.sort);
+    });
+  });
+  function fmtDate(v){
+    if(!v) return "";
+    var p=v.split("-"); if(p.length!==3) return v;
+    return parseInt(p[2],10)+". "+parseInt(p[1],10)+". "+p[0];
+  }
+  function metaLines(){
+    var m=state.meta, out=[];
+    if(m.opp.trim()) out.push("Soupeř: "+m.opp.trim());
+    if(m.date) out.push("Datum: "+fmtDate(m.date));
+    if(m.place.trim()) out.push("Místo: "+m.place.trim());
+    return out;
+  }
+
+  /* ---------- kopírovat jako text ---------- */
+  function buildText(){
+    var lines=["NOMINACE – BK VIVIDBOOKS Pardubice"].concat(metaLines());
+    lines.push("");
+    for(var i=0;i<TOP;i++){
+      var s=state.slots[i];
+      if(!s.name.trim() && !s.num) continue;
+      lines.push((s.num?"#"+s.num+"  ":"")+(s.name.trim()||"—"));
+    }
+    var roles=["Hlavní trenér","1. asistent","2. asistent"], st=[];
+    for(var k=0;k<3;k++) if(state.staff[k].trim()) st.push(roles[k]+": "+state.staff[k].trim());
+    if(st.length){ lines.push(""); lines.push("Realizační tým"); st.forEach(function(l){ lines.push(l); }); }
+    return lines.join("\n");
+  }
+  function fallbackCopy(text){
+    var ta=document.createElement("textarea");
+    ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    var ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
+    ta.remove(); return ok;
+  }
+  document.getElementById("btnCopy").addEventListener("click",function(){
+    var text=buildText();
+    var done=function(ok){ toast(ok?"Nominace zkopírována":"Kopírování se nepovedlo"); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallbackCopy(text));});
+    } else done(fallbackCopy(text));
+  });
+
+  /* ---------- export PNG ---------- */
+  var logoImg=new Image(); logoImg.src=LOGO_SRC;
+  var FONT='"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif';
+  function rr(ctx,x,y,w,h,r){
+    ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h); ctx.lineTo(x+r,y+h);
+    ctx.quadraticCurveTo(x,y+h,x,y+h-r); ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
+  }
+  function fit(ctx,text,maxW){
+    if(ctx.measureText(text).width<=maxW) return text;
+    while(text.length>1 && ctx.measureText(text+"…").width>maxW) text=text.slice(0,-1);
+    return text+"…";
+  }
+  function renderPng(){
+    var W=1080, SC=2, ROW=66, STEP=76, FOOT=70;
+    var ml=metaLines().slice(0,3), m=ml.length;
+    /* výška textového bloku hlavičky: od horní hrany velkých písmen po spodek posledního řádku */
+    var blockH=47+46+(m?46+34*(m-1):0)+2;
+    var HEAD=Math.max(230,blockH+2*48);
+    var roles=["Hlavní trenér","1. asistent","2. asistent"], staff=[];
+    for(var q=0;q<3;q++) if(state.staff[q].trim()) staff.push([roles[q],state.staff[q].trim()]);
+    var staffH=staff.length?(60+staff.length*44):0;
+    var TOPY=HEAD+30, H=TOPY+TOP*STEP+staffH+FOOT;
+    var c=document.createElement("canvas"); c.width=W*SC; c.height=H*SC;
+    var ctx=c.getContext("2d"); ctx.scale(SC,SC);
+    ctx.fillStyle="#F4F4F4"; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#E30713"; ctx.fillRect(0,0,W,HEAD);
+
+    /* logo vlevo (jeho červené pozadí splývá s hlavičkou), text vedle něj, vše svisle vystředěné */
+    var LX=-34, TX=262;
+    if(logoImg.complete && logoImg.naturalWidth){ ctx.drawImage(logoImg,LX,(HEAD-200)/2,350,200); }
+    var y0=(HEAD-blockH)/2, yT=y0+47, yS=yT+46, yM=yS+46;
+    ctx.textBaseline="alphabetic"; ctx.fillStyle="#fff";
+    ctx.font="italic 900 66px "+FONT; ctx.fillText("NOMINACE",TX,yT);
+    var sub="NA UTKÁNÍ  ·  BK VIVIDBOOKS PARDUBICE", fs=34;
+    ctx.font="italic 900 "+fs+"px "+FONT;
+    while(ctx.measureText(sub).width>W-TX-40 && fs>18){ fs--; ctx.font="italic 900 "+fs+"px "+FONT; }
+    ctx.fillText(sub,TX+2,yS);
+    ctx.font="600 27px "+FONT;
+    ml.forEach(function(l,k){ ctx.fillText(fit(ctx,l,W-TX-40),TX+2,yM+k*34); });
+
+    /* řádky nominace: číslo a jméno (pozice se do exportu záměrně nedávají) */
+    for(var i=0;i<TOP;i++){
+      var s=state.slots[i], ry=TOPY+i*STEP;
+      ctx.fillStyle="#fff"; rr(ctx,40,ry,W-80,ROW,12); ctx.fill();
+      ctx.fillStyle="#E30713"; rr(ctx,40,ry,8,ROW,4); ctx.fill();
+      if(s.num){
+        var ns="#"+s.num, nf=36;
+        ctx.fillStyle="#E30713"; ctx.textAlign="center";
+        ctx.font="italic 900 "+nf+"px "+FONT;
+        while(ctx.measureText(ns).width>84 && nf>18){ nf--; ctx.font="italic 900 "+nf+"px "+FONT; }
+        ctx.fillText(ns,102,ry+46); ctx.textAlign="left";
+      }
+      var nm=s.name.trim();
+      ctx.font="700 34px "+FONT; ctx.fillStyle=nm?"#1A1A1A":"#C4C4C4";
+      ctx.fillText(fit(ctx,nm||"—",W-40-170-30),170,ry+46);
+    }
+    if(staff.length){
+      var sy=TOPY+TOP*STEP+10;
+      ctx.fillStyle="#E30713"; ctx.font="italic 900 24px "+FONT; ctx.fillText("REALIZAČNÍ TÝM",48,sy+26);
+      staff.forEach(function(r,k){
+        var yy=sy+70+k*44;
+        ctx.fillStyle="#6B6B6B"; ctx.font="600 24px "+FONT; ctx.fillText(r[0],48,yy);
+        ctx.fillStyle="#1A1A1A"; ctx.font="700 30px "+FONT; ctx.fillText(fit(ctx,r[1],W-48-260-40),260,yy+1);
+      });
+    }
+    ctx.fillStyle="#6B6B6B"; ctx.font="600 20px "+FONT; ctx.textAlign="center";
+    ctx.fillText("BK VIVIDBOOKS Pardubice",W/2,H-28); ctx.textAlign="left";
+    return c;
+  }
+
+  var modal=document.getElementById("modal"), modalImg=document.getElementById("modalImg");
+  function showPreview(url){ modalImg.src=url; modal.classList.add("on"); }
+  document.getElementById("modalClose").addEventListener("click",function(){ modal.classList.remove("on"); });
+  modal.addEventListener("click",function(e){ if(e.target===modal) modal.classList.remove("on"); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") modal.classList.remove("on"); });
+
+  var dlPromise=null;
+  try{ if(window.claude && window.claude.use) dlPromise=window.claude.use("downloads"); }catch(e){}
+
+  var curCanvas=null, curName="nominace.png";
+  document.getElementById("btnPng").addEventListener("click",function(){
+    var open=function(){
+      curCanvas=renderPng();
+      curName="nominace"+(state.meta.date?"-"+state.meta.date:"")+".png";
+      showPreview(curCanvas.toDataURL("image/png"));
+    };
+    if(logoImg.complete) open(); else logoImg.onload=open;
+  });
+  var SAVE_FAIL="Uložení se nepovedlo. Obrázek ulož dlouhým stisknutím nebo pravým tlačítkem.";
+
+  /* ---------- PDF bez knihoven: stránka A4 s vloženým JPEG ---------- */
+  function buildPdf(canvas){
+    var enc=new TextEncoder();
+    var b64=canvas.toDataURL("image/jpeg",0.95).split(",")[1], bin=atob(b64);
+    var jpg=new Uint8Array(bin.length); for(var q=0;q<bin.length;q++) jpg[q]=bin.charCodeAt(q);
+    var PW=595.28, PH=841.89, iw=canvas.width, ih=canvas.height;
+    var sc=Math.min(PW/iw,PH/ih), w=iw*sc, h=ih*sc, x=(PW-w)/2, y=PH-h-(PH-h)/2;
+    var f=function(n){ return n.toFixed(2); };
+    var content="q 0.957 0.957 0.957 rg 0 0 "+f(PW)+" "+f(PH)+" re f Q q "+f(w)+" 0 0 "+f(h)+" "+f(x)+" "+f(y)+" cm /Im0 Do Q";
+    var parts=[], offsets=[], len=0;
+    function add(d){ if(typeof d==="string") d=enc.encode(d); parts.push(d); len+=d.length; }
+    function obj(n,body){ offsets[n]=len; add(n+" 0 obj\n"); add(body); add("\nendobj\n"); }
+    add("%PDF-1.4\n");
+    obj(1,"<</Type/Catalog/Pages 2 0 R>>");
+    obj(2,"<</Type/Pages/Kids[3 0 R]/Count 1>>");
+    obj(3,"<</Type/Page/Parent 2 0 R/MediaBox[0 0 "+f(PW)+" "+f(PH)+"]/Resources<</XObject<</Im0 5 0 R>>>>/Contents 4 0 R>>");
+    obj(4,"<</Length "+content.length+">>\nstream\n"+content+"\nendstream");
+    offsets[5]=len; add("5 0 obj\n<</Type/XObject/Subtype/Image/Width "+iw+"/Height "+ih+"/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length "+jpg.length+">>\nstream\n");
+    add(jpg); add("\nendstream\nendobj\n");
+    var xref=len; add("xref\n0 6\n0000000000 65535 f \n");
+    for(var k=1;k<=5;k++) add(("0000000000"+offsets[k]).slice(-10)+" 00000 n \n");
+    add("trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n"+xref+"\n%%EOF");
+    return new Blob(parts,{type:"application/pdf"});
+  }
+
+  /* ---------- uložení souboru ---------- */
+  function anchorSave(blob,name){
+    try{
+      var url=URL.createObjectURL(blob), a=document.createElement("a");
+      a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); },4000);
+      toast("Soubor stažen do složky Stažené soubory");
+    }catch(e){ toast(SAVE_FAIL); }
+  }
+  function saveBlob(blob,name){
+    Promise.resolve(dlPromise).then(function(dl){
+      if(!dl){ anchorSave(blob,name); return; }
+      Promise.resolve(dl.save({filename:name,data:blob})).then(
+        function(){ toast("Soubor uložen"); modal.classList.remove("on"); },
+        function(){ toast(SAVE_FAIL); });
+    },function(){ toast(SAVE_FAIL); });
+  }
+  document.getElementById("modalSave").addEventListener("click",function(){
+    if(!curCanvas) return;
+    curCanvas.toBlob(function(blob){ saveBlob(blob,curName); },"image/png");
+  });
+  document.getElementById("modalPdf").addEventListener("click",function(){
+    if(!curCanvas) return;
+    try{ saveBlob(buildPdf(curCanvas),curName.replace(/\.png$/,".pdf")); }catch(e){ toast("PDF se nepodařilo vytvořit."); }
+  });
+
+  /* ---------- vymazat vše (dvě kliknutí) ---------- */
+  var clearBtn=document.getElementById("btnClear"), clearT=null;
+  clearBtn.addEventListener("click",function(){
+    if(!clearBtn.classList.contains("armed")){
+      clearBtn.classList.add("armed"); clearBtn.textContent="Opravdu vymazat?";
+      clearT=setTimeout(disarm,3500); return;
+    }
+    clearTimeout(clearT); disarm();
+    state=blank(); save(); syncDom(); syncMeta(); toast("Vše vymazáno");
+  });
+  function disarm(){ clearBtn.classList.remove("armed"); clearBtn.textContent="Vymazat vše"; }
+})();
+</script>
+</body>
+</html>
