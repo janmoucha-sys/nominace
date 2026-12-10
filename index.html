@@ -176,7 +176,16 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
 .modal-box p{margin:0;font-size:13px;color:var(--muted)}
 .modal-title{margin:0;font-size:20px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.03em;color:var(--red)}
 .modal-actions{display:flex;flex-wrap:wrap;gap:10px}
+#printArea{display:none}
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  html,body{background:#fff!important}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important}
+  #printArea img{display:block;width:auto;height:auto;max-width:100%;max-height:270mm;margin:0 auto}
+}
 </style>
+<div id="printArea" aria-hidden="true"><img id="printImg" alt=""></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Náhled exportu">
   <div class="modal-box">
@@ -185,6 +194,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
     <div class="modal-actions">
       <button class="btn primary" id="modalSave" type="button">Stáhnout PNG</button>
       <button class="btn primary" id="modalPdf" type="button">Stáhnout PDF</button>
+      <button class="btn primary" id="modalPrint" type="button">Tisk</button>
       <button class="btn" id="modalClose" type="button">Zavřít</button>
     </div>
     <p>Obrázek jde uložit i dlouhým stisknutím (telefon) nebo pravým tlačítkem myši.</p>
@@ -646,6 +656,21 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
   document.getElementById("modalPdf").addEventListener("click",function(){
     if(!curCanvas) return;
     try{ saveBlob(buildPdf(curCanvas),curName.replace(/\.png$/,".pdf")); }catch(e){ toast("PDF se nepodařilo vytvořit."); }
+  });
+
+  /* ---------- tisk: vytiskne stejný obrázek jako export, na A4 ---------- */
+  document.getElementById("modalPrint").addEventListener("click",function(){
+    if(!curCanvas) return;
+    var pimg=document.getElementById("printImg");
+    var done=false;
+    var go=function(){
+      if(done) return; done=true;
+      pimg.onload=null;
+      try{ window.print(); }catch(e){ toast("Tisk se nepodařilo spustit. Stáhni PDF a vytiskni ho."); }
+    };
+    pimg.onload=function(){ setTimeout(go,50); };
+    pimg.src=curCanvas.toDataURL("image/png");
+    if(pimg.complete && pimg.naturalWidth) setTimeout(go,50);
   });
 
   /* ---------- vymazat vše (dvě kliknutí) ---------- */
