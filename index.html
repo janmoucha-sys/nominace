@@ -55,6 +55,11 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
 .field label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .field input{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;min-width:0;width:100%}
 .field input:focus{border-color:var(--red);outline-offset:0}
+.field select{appearance:none;-webkit-appearance:none;border:1.5px solid var(--red);border-radius:10px;padding:9px 34px 9px 12px;background-color:#fff;min-width:0;width:100%;font-weight:800;color:var(--red);cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.field select:focus{outline-offset:0}
+.field select option{color:#000}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .count{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 16px;font-weight:800;font-variant-numeric:tabular-nums;border:2px solid var(--red);color:var(--red);background:#fff}
 .count.full{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -70,6 +75,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
 <main>
   <section class="panel" aria-label="Údaje o utkání">
     <div class="meta">
+      <div class="field"><label for="team">Tým</label><select id="team"><option value="1">Tým 1</option><option value="2">Tým 2</option><option value="3">Tým 3</option><option value="4">Tým 4</option><option value="5">Tým 5</option></select></div>
       <div class="field"><label for="opp">Soupeř</label><input id="opp" type="text" maxlength="60" autocomplete="off" placeholder="např. Sršni Photomate Písek"></div>
       <div class="field"><label for="date">Datum</label><input id="date" type="date"></div>
       <div class="field"><label for="place">Místo</label><input id="place" type="text" maxlength="60" autocomplete="off" placeholder="např. enteria arena"></div>
@@ -206,6 +212,12 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
   "use strict";
   var KEY="bkp-nominace-v1", N=25, TOP=12, POS=["PG","G","F","B"];
   var LOGO_SRC=document.querySelector(".hero img").src;
+  /* každý tým má vlastní uložená data; Tým 1 používá původní klíč, takže dřívější data zůstanou v něm */
+  var TEAMS=5, TEAM_KEY="bkp-nominace-team";
+  function keyFor(t){ return t===1?KEY:KEY+"-t"+t; }
+  var team=1;
+  try{ team=parseInt(localStorage.getItem(TEAM_KEY),10)||1; }catch(e){}
+  if(team<1||team>TEAMS) team=1;
 
   /* ---------- stav ---------- */
   function blank(){
@@ -214,7 +226,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
   }
   function load(){
     try{
-      var s=JSON.parse(localStorage.getItem(KEY));
+      var s=JSON.parse(localStorage.getItem(keyFor(team)));
       if(s && Array.isArray(s.slots) && s.slots.length===N && s.meta){
         s.slots=s.slots.map(function(x){ return {pos:x.pos||"",name:x.name||"",num:x.num||""}; });
         s.staff=(Array.isArray(s.staff)&&s.staff.length===3)?s.staff.map(function(v){ return String(v||""); }):["","",""];
@@ -224,7 +236,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
     return null;
   }
   var state=load()||blank();
-  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+  function save(){ try{ localStorage.setItem(keyFor(team),JSON.stringify(state)); }catch(e){} }
 
   /* ---------- sloty ---------- */
   var refs=[];
@@ -342,6 +354,20 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
   });
 
   syncDom();
+
+  /* ---------- přepínač týmů ---------- */
+  var teamSel=document.getElementById("team");
+  teamSel.value=String(team);
+  teamSel.addEventListener("change",function(){
+    var t=parseInt(teamSel.value,10)||1;
+    if(t===team) return;
+    save();
+    team=t;
+    try{ localStorage.setItem(TEAM_KEY,String(team)); }catch(e){}
+    state=load()||blank();
+    syncDom(); syncMeta();
+    toast("Tým "+team);
+  });
 
   /* ---------- drag and drop (myš i dotyk) ---------- */
   var drag=null;
