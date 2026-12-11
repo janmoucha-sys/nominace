@@ -543,7 +543,14 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
   });
 
   /* ---------- export PNG ---------- */
-  var logoImg=new Image(); logoImg.src=LOGO_SRC;
+  /* pro export: logo bez červeného pozadí, písmeno B červeně (šetří toner při tisku) */
+  var logoImg=new Image();
+  try{
+    var svgTxt=atob(LOGO_SRC.split(",")[1])
+      .replace(/<rect[^>]*\/>/,"")
+      .replace('fill="#fff"','fill="#E30713"');
+    logoImg.src="data:image/svg+xml;base64,"+btoa(svgTxt);
+  }catch(e){ logoImg.src=LOGO_SRC; }
   var FONT='"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif';
   function rr(ctx,x,y,w,h,r){
     ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
@@ -567,26 +574,29 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
     var TOPY=HEAD+30, H=TOPY+TOP*STEP+staffH+FOOT;
     var c=document.createElement("canvas"); c.width=W*SC; c.height=H*SC;
     var ctx=c.getContext("2d"); ctx.scale(SC,SC);
-    ctx.fillStyle="#F4F4F4"; ctx.fillRect(0,0,W,H);
-    ctx.fillStyle="#E30713"; ctx.fillRect(0,0,W,HEAD);
+    /* bílé pozadí a bílá hlavička, červená jen jako tenká linka pod hlavičkou (úspora toneru) */
+    ctx.fillStyle="#fff"; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#E30713"; ctx.fillRect(40,HEAD-6,W-80,6);
 
-    /* logo vlevo (jeho červené pozadí splývá s hlavičkou), text vedle něj, vše svisle vystředěné */
+    /* logo vlevo (červené B na bílé), text vedle něj, vše svisle vystředěné */
     var LX=-34, TX=262;
     if(logoImg.complete && logoImg.naturalWidth){ ctx.drawImage(logoImg,LX,(HEAD-200)/2,350,200); }
     var y0=(HEAD-blockH)/2, yT=y0+47, yS=yT+46, yM=yS+46;
-    ctx.textBaseline="alphabetic"; ctx.fillStyle="#fff";
+    ctx.textBaseline="alphabetic"; ctx.fillStyle="#E30713";
     ctx.font="italic 900 66px "+FONT; ctx.fillText("NOMINACE",TX,yT);
+    ctx.fillStyle="#1A1A1A";
     var sub="NA UTKÁNÍ  ·  BK VIVIDBOOKS PARDUBICE", fs=34;
     ctx.font="italic 900 "+fs+"px "+FONT;
     while(ctx.measureText(sub).width>W-TX-40 && fs>18){ fs--; ctx.font="italic 900 "+fs+"px "+FONT; }
     ctx.fillText(sub,TX+2,yS);
-    ctx.font="600 27px "+FONT;
+    ctx.font="600 27px "+FONT; ctx.fillStyle="#4A4A4A";
     ml.forEach(function(l,k){ ctx.fillText(fit(ctx,l,W-TX-40),TX+2,yM+k*34); });
 
     /* řádky nominace: číslo a jméno (pozice se do exportu záměrně nedávají) */
     for(var i=0;i<TOP;i++){
       var s=state.slots[i], ry=TOPY+i*STEP;
       ctx.fillStyle="#fff"; rr(ctx,40,ry,W-80,ROW,12); ctx.fill();
+      ctx.strokeStyle="#D6D6D6"; ctx.lineWidth=1.5; rr(ctx,40.75,ry+.75,W-81.5,ROW-1.5,12); ctx.stroke();
       ctx.fillStyle="#E30713"; rr(ctx,40,ry,8,ROW,4); ctx.fill();
       if(s.num){
         var ns="#"+s.num, nf=36;
@@ -641,7 +651,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
     var PW=595.28, PH=841.89, iw=canvas.width, ih=canvas.height;
     var sc=Math.min(PW/iw,PH/ih), w=iw*sc, h=ih*sc, x=(PW-w)/2, y=PH-h-(PH-h)/2;
     var f=function(n){ return n.toFixed(2); };
-    var content="q 0.957 0.957 0.957 rg 0 0 "+f(PW)+" "+f(PH)+" re f Q q "+f(w)+" 0 0 "+f(h)+" "+f(x)+" "+f(y)+" cm /Im0 Do Q";
+    var content="q 1 1 1 rg 0 0 "+f(PW)+" "+f(PH)+" re f Q q "+f(w)+" 0 0 "+f(h)+" "+f(x)+" "+f(y)+" cm /Im0 Do Q";
     var parts=[], offsets=[], len=0;
     function add(d){ if(typeof d==="string") d=enc.encode(d); parts.push(d); len+=d.length; }
     function obj(n,body){ offsets[n]=len; add(n+" 0 obj\n"); add(body); add("\nendobj\n"); }
