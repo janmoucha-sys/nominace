@@ -128,7 +128,11 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
 .ghost b{color:var(--red);font-style:italic}
 .staffgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 @media (min-width:680px){.staffgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.staff{display:flex;flex-direction:column;background:var(--card);border-radius:12px;padding:8px 14px 2px;border:1.5px solid var(--line);border-left:6px solid var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.staff{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:8px 10px 2px 14px;border:1.5px solid var(--line);border-left:6px solid var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.staff.rest{border-left-color:var(--line);padding-bottom:2px}
+.staff .sf{display:flex;flex-direction:column;flex:1;min-width:0}
+.staff .move{margin-bottom:6px}
+.staff-rest-title{margin:16px 0 10px;font-size:16px}
 .staff label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .staff .name{padding:4px 0 7px;width:100%}
 .hint{margin:10px 2px 0;font-size:13px;color:var(--muted)}
@@ -154,11 +158,9 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
   </section>
   <section aria-labelledby="h-staff">
     <div class="sec-head"><h2 class="sec-title" id="h-staff">Realizační tým <small>na lavičce</small></h2></div>
-    <div class="staffgrid">
-      <div class="staff"><label for="staff0">Hlavní trenér</label><input class="name" id="staff0" type="text" maxlength="40" autocomplete="off" placeholder="Jméno trenéra"></div>
-      <div class="staff"><label for="staff1">1. asistent</label><input class="name" id="staff1" type="text" maxlength="40" autocomplete="off" placeholder="Jméno asistenta"></div>
-      <div class="staff"><label for="staff2">2. asistent</label><input class="name" id="staff2" type="text" maxlength="40" autocomplete="off" placeholder="Jméno asistenta"></div>
-    </div>
+    <div class="staffgrid" id="staffBench"></div>
+    <h3 class="sec-title staff-rest-title" id="h-staffrest">Další trenéři <small>mimo lavičku</small></h3>
+    <div class="staffgrid" id="staffRest"></div>
   </section>
   <section aria-labelledby="h-rest">
     <div class="sec-head">
@@ -220,9 +222,11 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
   if(team<1||team>TEAMS) team=1;
 
   /* ---------- stav ---------- */
+  var STAFF_REST=4;
+  function emptyRest(){ var r=[]; for(var i=0;i<STAFF_REST;i++) r.push(""); return r; }
   function blank(){
     var s=[]; for(var i=0;i<N;i++) s.push({pos:"",name:"",num:""});
-    return {slots:s,meta:{opp:"",date:"",place:""},staff:["","",""]};
+    return {slots:s,meta:{opp:"",date:"",place:""},staff:["","",""],staffRest:emptyRest()};
   }
   function load(){
     try{
@@ -230,6 +234,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
       if(s && Array.isArray(s.slots) && s.slots.length===N && s.meta){
         s.slots=s.slots.map(function(x){ return {pos:x.pos||"",name:x.name||"",num:x.num||""}; });
         s.staff=(Array.isArray(s.staff)&&s.staff.length===3)?s.staff.map(function(v){ return String(v||""); }):["","",""];
+        s.staffRest=(Array.isArray(s.staffRest)&&s.staffRest.length===STAFF_REST)?s.staffRest.map(function(v){ return String(v||""); }):emptyRest();
         return s;
       }
     }catch(e){}
@@ -344,14 +349,65 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
   });
   function syncMeta(){
     metaIds.forEach(function(id){ document.getElementById(id).value=state.meta[id]||""; });
-    for(var k=0;k<3;k++) document.getElementById("staff"+k).value=state.staff[k]||"";
+    syncStaff();
   }
-  [0,1,2].forEach(function(k){
-    var el=document.getElementById("staff"+k);
-    el.value=state.staff[k]||"";
-    el.addEventListener("input",function(){ state.staff[k]=el.value; save(); });
-    el.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); var nx=document.getElementById("staff"+(k+1)); if(nx) nx.focus(); else el.blur(); } });
-  });
+
+  /* ---------- realizační tým: lavička (3) a další trenéři mimo lavičku ---------- */
+  var ARROW_DOWN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 12l7 7 7-7"/></svg>';
+  var ARROW_UP='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
+  var BENCH_LABELS=["Hlavní trenér","1. asistent","2. asistent"];
+  var staffRefs={staff:[],staffRest:[]};
+  function buildStaff(key,k,label,ph,parent){
+    var bench=key==="staff";
+    var box=document.createElement("div"); box.className="staff"+(bench?"":" rest");
+    var sf=document.createElement("div"); sf.className="sf";
+    var lb=document.createElement("label"); lb.textContent=label;
+    var inp=document.createElement("input");
+    inp.className="name"; inp.id=(bench?"staff":"staffr")+k; inp.type="text"; inp.maxLength=40; inp.autocomplete="off"; inp.placeholder=ph;
+    lb.htmlFor=inp.id;
+    sf.appendChild(lb); sf.appendChild(inp);
+    var mv=document.createElement("button"); mv.type="button";
+    mv.className="move "+(bench?"down":"up"); mv.innerHTML=bench?ARROW_DOWN:ARROW_UP;
+    mv.title=bench?"Přesunout mimo lavičku":"Přesunout na lavičku";
+    mv.setAttribute("aria-label",mv.title);
+    box.appendChild(sf); box.appendChild(mv); parent.appendChild(box);
+    staffRefs[key][k]={inp:inp,mv:mv};
+    inp.addEventListener("input",function(){ state[key][k]=inp.value; save(); updateStaffBtns(); });
+    inp.addEventListener("keydown",function(e){
+      if(e.key!=="Enter") return; e.preventDefault();
+      var nx=staffRefs[key][k+1]; if(nx) nx.inp.focus(); else inp.blur();
+    });
+    mv.addEventListener("click",function(){ moveStaff(key,k); });
+  }
+  var benchEl=document.getElementById("staffBench"), restEl=document.getElementById("staffRest");
+  for(var b0=0;b0<3;b0++) buildStaff("staff",b0,BENCH_LABELS[b0],b0===0?"Jméno trenéra":"Jméno asistenta",benchEl);
+  for(var r0=0;r0<STAFF_REST;r0++) buildStaff("staffRest",r0,"Trenér","Jméno trenéra",restEl);
+  function updateStaffBtns(){
+    ["staff","staffRest"].forEach(function(key){
+      staffRefs[key].forEach(function(r,k){
+        var empty=!state[key][k].trim();
+        r.mv.classList.toggle("off",empty); r.mv.disabled=empty; r.mv.tabIndex=empty?-1:0;
+      });
+    });
+  }
+  function syncStaff(){
+    ["staff","staffRest"].forEach(function(key){
+      staffRefs[key].forEach(function(r,k){ r.inp.value=state[key][k]||""; });
+    });
+    updateStaffBtns();
+  }
+  function moveStaff(key,k){
+    var to=key==="staff"?"staffRest":"staff", j=-1;
+    for(var q=0;q<state[to].length;q++) if(!state[to][q].trim()){ j=q; break; }
+    if(j<0){ toast(to==="staff"?"Lavička je plná (3 trenéři). Nejdřív někoho přesuň mimo ni.":"Seznam dalších trenérů je plný."); return; }
+    var before=JSON.stringify({a:state.staff,b:state.staffRest});
+    state[to][j]=state[key][k]; state[key][k]="";
+    save(); syncStaff();
+    toast(to==="staff"?"Trenér přesunut na lavičku":"Trenér přesunut mimo lavičku",function(){
+      var o=JSON.parse(before); state.staff=o.a; state.staffRest=o.b; save(); syncStaff(); toast("Vráceno zpět");
+    });
+  }
+  syncStaff();
 
   syncDom();
 
@@ -522,7 +578,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
       if(!s.name.trim() && !s.num) continue;
       lines.push((s.num?"#"+s.num+"  ":"")+(s.name.trim()||"—"));
     }
-    var roles=["Hlavní trenér","1. asistent","2. asistent"], st=[];
+    var roles=["Hlavní trenér","Asistent","Asistent"], st=[];
     for(var k=0;k<3;k++) if(state.staff[k].trim()) st.push(roles[k]+": "+state.staff[k].trim());
     if(st.length){ lines.push(""); lines.push("Realizační tým"); st.forEach(function(l){ lines.push(l); }); }
     return lines.join("\n");
@@ -568,7 +624,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
     /* výška textového bloku hlavičky: od horní hrany velkých písmen po spodek posledního řádku */
     var blockH=47+46+(m?46+34*(m-1):0)+2;
     var HEAD=Math.max(230,blockH+2*48);
-    var roles=["Hlavní trenér","1. asistent","2. asistent"], staff=[];
+    var roles=["Hlavní trenér","Asistent","Asistent"], staff=[];
     for(var q=0;q<3;q++) if(state.staff[q].trim()) staff.push([roles[q],state.staff[q].trim()]);
     var staffH=staff.length?(60+staff.length*44):0;
     var TOPY=HEAD+30, H=TOPY+TOP*STEP+staffH+FOOT;
