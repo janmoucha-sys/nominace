@@ -50,7 +50,14 @@ button,input,select{font:inherit;color:inherit}
 <style>
 main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-direction:column;gap:20px}
 .panel{background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);padding:16px}
-.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.meta .wide{grid-column:1/-1}
+@media (min-width:680px){.meta{grid-template-columns:repeat(3,minmax(0,1fr))}.meta .wide{grid-column:auto}}
+.teamrow{display:flex;gap:8px}
+.teamrow [hidden]{display:none}
+.iconbtn{flex:none;width:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0}
+.iconbtn:hover{border-color:var(--ink);color:var(--ink)}
+.iconbtn svg{width:18px;height:18px;display:block}
 .field{display:flex;flex-direction:column;gap:4px;min-width:0}
 .field label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .field input{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;min-width:0;width:100%}
@@ -75,10 +82,12 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
 <main>
   <section class="panel" aria-label="Údaje o utkání">
     <div class="meta">
-      <div class="field"><label for="team">Tým</label><select id="team"><option value="1">Tým 1</option><option value="2">Tým 2</option><option value="3">Tým 3</option><option value="4">Tým 4</option><option value="5">Tým 5</option></select></div>
-      <div class="field"><label for="opp">Soupeř</label><input id="opp" type="text" maxlength="60" autocomplete="off" placeholder="např. Sršni Photomate Písek"></div>
-      <div class="field"><label for="date">Datum</label><input id="date" type="date"></div>
-      <div class="field"><label for="place">Místo</label><input id="place" type="text" maxlength="60" autocomplete="off" placeholder="např. enteria arena"></div>
+      <div class="field wide"><label for="team" id="teamLabel">Tým</label><div class="teamrow"><select id="team"><option value="1">Tým 1</option><option value="2">Tým 2</option><option value="3">Tým 3</option><option value="4">Tým 4</option><option value="5">Tým 5</option></select><input id="teamName" type="text" maxlength="24" autocomplete="off" aria-label="Název týmu" placeholder="např. U19" hidden><button class="iconbtn" id="btnRename" type="button" title="Přejmenovat tým" aria-label="Přejmenovat tým"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></button></div></div>
+      <div class="field wide"><label for="opp">Soupeř</label><input id="opp" type="text" maxlength="60" autocomplete="off" placeholder="např. Sršni Photomate Písek"></div>
+      <div class="field wide"><label for="place">Místo</label><input id="place" type="text" maxlength="60" autocomplete="off" placeholder="např. enteria arena"></div>
+      <div class="field wide"><label for="date">Datum</label><input id="date" type="date"></div>
+      <div class="field"><label for="meet">Sraz</label><input id="meet" type="time"></div>
+      <div class="field"><label for="time">Začátek</label><input id="time" type="time"></div>
     </div>
   </section>
 
@@ -87,6 +96,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
     <span class="spacer"></span>
     <button class="btn" id="btnCopy" type="button">Kopírovat jako text</button>
     <button class="btn primary" id="btnPng" type="button">Náhled a export</button>
+    <button class="btn" id="btnNew" type="button" title="Vymaže jen údaje o utkání, hráči a trenéři zůstanou">Nový zápas</button>
     <button class="btn danger" id="btnClear" type="button">Vymazat vše</button>
   </section>
 
@@ -112,6 +122,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
 .numwrap .hash{margin-right:1px}
 .numin{width:28px;border:0;border-bottom:2px solid var(--line);background:transparent;padding:4px 0;font:inherit;color:inherit;border-radius:0;min-width:0}
 .numin:focus{border-bottom-color:var(--red);outline:none}
+.numin.warn,.name.warn{border-bottom-color:#E08A00;background:#FFF3DC}
 .numin::placeholder{color:#C4C4C4;font-weight:400}
 .pos{appearance:none;-webkit-appearance:none;border:0;border-radius:8px;padding:8px 22px 8px 10px;font-weight:800;letter-spacing:.04em;cursor:pointer;background:#EEE;color:var(--ink);width:64px;flex:none;
   background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
@@ -170,12 +181,21 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
     <div class="grid" id="gridRest"></div>
     <p class="hint">Hráče přesuneš tažením za šedé tečky vlevo, přetažení na obsazené místo oba prohodí. Šipka vpravo hráče vyřadí z nominace, respektive ho do ní přidá.</p>
   </section>
+  <section aria-labelledby="h-backup">
+    <h2 class="sec-title" id="h-backup">Záloha dat</h2>
+    <div class="bar">
+      <button class="btn" id="btnBackup" type="button">Uložit zálohu</button>
+      <button class="btn" id="btnRestore" type="button">Načíst zálohu</button>
+      <input id="fileRestore" type="file" accept=".json,application/json" aria-label="Soubor se zálohou" hidden>
+    </div>
+    <p class="hint">Data jsou uložená jen v tomto prohlížeči. Záloha obsahuje všechny týmy a jde načíst i na jiném zařízení.</p>
+  </section>
 </main>
 
 <style>
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;z-index:80;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s}
 .toast{display:flex;align-items:center;gap:14px}
-.toast.on{opacity:1;pointer-events:auto}
+.toast.on{opacity:1;visibility:visible;pointer-events:auto}
 .toast button{background:none;border:0;color:#fff;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:70;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.on{display:flex}
@@ -183,6 +203,9 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
 .modal-box img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 210px);max-height:calc(100dvh - 210px);margin:0 auto;border-radius:8px;border:1px solid var(--line)}
 .modal-box p{margin:0;font-size:13px;color:var(--muted)}
 .modal-title{margin:0;font-size:20px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.03em;color:var(--red)}
+.warnbox{background:#FFF3DC;border-left:5px solid #E08A00;border-radius:8px;padding:10px 14px;font-size:14px}
+.warnbox[hidden]{display:none}
+.warnbox ul{margin:4px 0 0;padding-left:18px}
 .modal-actions{display:flex;flex-wrap:wrap;gap:10px}
 #printArea{display:none}
 @media print{
@@ -198,6 +221,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Náhled exportu">
   <div class="modal-box">
     <h3 class="modal-title">Náhled exportu</h3>
+    <div class="warnbox" id="modalWarn" hidden><strong>Zkontroluj před odesláním:</strong><ul id="modalWarnList"></ul></div>
     <img id="modalImg" alt="Náhled nominace">
     <div class="modal-actions">
       <button class="btn primary" id="modalSave" type="button">Stáhnout PNG</button>
@@ -224,22 +248,41 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
   /* ---------- stav ---------- */
   var STAFF_REST=4;
   function emptyRest(){ var r=[]; for(var i=0;i<STAFF_REST;i++) r.push(""); return r; }
+  function blankMeta(){ return {opp:"",date:"",place:"",time:"",meet:""}; }
   function blank(){
     var s=[]; for(var i=0;i<N;i++) s.push({pos:"",name:"",num:""});
-    return {slots:s,meta:{opp:"",date:"",place:""},staff:["","",""],staffRest:emptyRest()};
+    return {slots:s,meta:blankMeta(),staff:["","",""],staffRest:emptyRest()};
   }
-  function load(){
-    try{
-      var s=JSON.parse(localStorage.getItem(keyFor(team)));
-      if(s && Array.isArray(s.slots) && s.slots.length===N && s.meta){
-        s.slots=s.slots.map(function(x){ return {pos:x.pos||"",name:x.name||"",num:x.num||""}; });
-        s.staff=(Array.isArray(s.staff)&&s.staff.length===3)?s.staff.map(function(v){ return String(v||""); }):["","",""];
-        s.staffRest=(Array.isArray(s.staffRest)&&s.staffRest.length===STAFF_REST)?s.staffRest.map(function(v){ return String(v||""); }):emptyRest();
-        return s;
-      }
-    }catch(e){}
-    return null;
+  function str(v,max){ return v===undefined||v===null?"":String(v).slice(0,max); }
+  /* ověří a doplní uložená data (i starší verze bez časů a trenérů); neplatná vrátí jako null */
+  function normalize(s){
+    if(!s || !Array.isArray(s.slots) || s.slots.length!==N || !s.meta) return null;
+    var out=blank();
+    out.slots=s.slots.map(function(x){
+      x=x||{};
+      return {pos:POS.indexOf(x.pos)<0?"":x.pos,name:str(x.name,40),num:str(x.num,10).replace(/\D/g,"").slice(0,2)};
+    });
+    Object.keys(out.meta).forEach(function(k){ out.meta[k]=str(s.meta[k],60); });
+    ["staff","staffRest"].forEach(function(k){
+      if(Array.isArray(s[k]) && s[k].length===out[k].length) out[k]=s[k].map(function(v){ return str(v,40); });
+    });
+    return out;
   }
+  function loadTeam(t){
+    try{ return normalize(JSON.parse(localStorage.getItem(keyFor(t)))); }catch(e){ return null; }
+  }
+  function load(){ return loadTeam(team); }
+  /* vlastní názvy týmů, prázdný = výchozí „Tým N“ */
+  var NAMES_KEY="bkp-nominace-team-names";
+  function loadNames(){
+    var a=null, out=[];
+    try{ a=JSON.parse(localStorage.getItem(NAMES_KEY)); }catch(e){}
+    for(var i=0;i<TEAMS;i++) out.push(Array.isArray(a)?str(a[i],24).trim():"");
+    return out;
+  }
+  var teamNames=loadNames();
+  function customName(){ return teamNames[team-1]; }
+  function teamLabel(t){ return teamNames[t-1]||"Tým "+t; }
   var state=load()||blank();
   function save(){ try{ localStorage.setItem(keyFor(team),JSON.stringify(state)); }catch(e){} }
 
@@ -327,10 +370,55 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
     updateCount();
   }
 
+  /* ---------- kontrola: duplicity a chybějící čísla ---------- */
+  function nameKey(s){ return s.name.trim().replace(/\s+/g," ").toLocaleLowerCase("cs"); }
+  function findProblems(){
+    var names=new Map(), nums=new Map(), warnName={}, warnNum={}, msgs=[];
+    function put(map,key,i){ if(!key) return; if(!map.has(key)) map.set(key,[]); map.get(key).push(i); }
+    state.slots.forEach(function(s,i){
+      put(names,nameKey(s),i);
+      if(i<TOP) put(nums,s.num,i);   // čísla se musí lišit jen v nominaci
+    });
+    names.forEach(function(ix){
+      if(ix.length<2) return;
+      ix.forEach(function(i){ warnName[i]="Jméno je v kádru vícekrát"; });
+      msgs.push("Hráč "+state.slots[ix[0]].name.trim()+" je v kádru "+ix.length+"×");
+    });
+    nums.forEach(function(ix,num){
+      if(ix.length<2) return;
+      ix.forEach(function(i){ warnNum[i]="Číslo je v nominaci vícekrát"; });
+      msgs.push("Číslo "+num+" je v nominaci "+ix.length+"×");
+    });
+    var noNum=[];
+    for(var i=0;i<TOP;i++){
+      var s=state.slots[i], nm=s.name.trim();
+      if(nm && !s.num){ warnNum[i]="Chybí číslo"; noNum.push(nm); }
+      if(!nm && s.num){ warnName[i]="Chybí jméno"; msgs.push("U čísla "+s.num+" chybí jméno"); }
+    }
+    if(noNum.length) msgs.push("Chybí číslo: "+noNum.join(", "));
+    return {names:warnName,nums:warnNum,msgs:msgs};
+  }
+  function markProblems(){
+    var p=findProblems();
+    function mark(el,msg){
+      el.classList.toggle("warn",!!msg); el.title=msg||"";
+      if(msg) el.setAttribute("aria-invalid","true"); else el.removeAttribute("aria-invalid");
+    }
+    for(var i=0;i<N;i++){ mark(refs[i].inp,p.names[i]); mark(refs[i].num,p.nums[i]); }
+    return p.msgs.length>0;
+  }
+  function exportWarnings(){
+    var out=findProblems().msgs;
+    if(!state.meta.date) out.unshift("Chybí datum utkání");
+    if(!state.meta.opp.trim()) out.unshift("Chybí soupeř");
+    return out;
+  }
+
   var countEl=document.getElementById("count");
   function updateCount(){
+    var bad=markProblems();
     var n=0; for(var i=0;i<TOP;i++) if(state.slots[i].name.trim()) n++;
-    countEl.textContent="Nominováno: "+n+" / "+TOP+(n===TOP?" ✓":"");
+    countEl.textContent="Nominováno: "+n+" / "+TOP+(n===TOP?(bad?" ⚠":" ✓"):"");
     countEl.classList.toggle("full",n===TOP);
     for(var j=0;j<N;j++){
       var empty=isEmpty(state.slots[j]);
@@ -341,7 +429,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
   }
 
   /* ---------- údaje o utkání ---------- */
-  var metaIds=["opp","date","place"];
+  var metaIds=["opp","date","place","time","meet"];
   metaIds.forEach(function(id){
     var el=document.getElementById(id);
     el.value=state.meta[id]||"";
@@ -413,16 +501,43 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
 
   /* ---------- přepínač týmů ---------- */
   var teamSel=document.getElementById("team");
-  teamSel.value=String(team);
+  function syncTeams(){
+    for(var i=0;i<TEAMS;i++) teamSel.options[i].textContent=teamLabel(i+1);
+    teamSel.value=String(team);
+  }
+  syncTeams();
   teamSel.addEventListener("change",function(){
     var t=parseInt(teamSel.value,10)||1;
     if(t===team) return;
+    clearTimeout(clearT); disarm();
     save();
     team=t;
     try{ localStorage.setItem(TEAM_KEY,String(team)); }catch(e){}
     state=load()||blank();
     syncDom(); syncMeta();
-    toast("Tým "+team);
+    toast(teamLabel(team));
+  });
+
+  var teamInp=document.getElementById("teamName"), renameBtn=document.getElementById("btnRename"), renaming=false;
+  function endRename(commit){
+    if(!renaming) return; renaming=false;
+    teamInp.hidden=true; teamSel.hidden=false; renameBtn.hidden=false;
+    if(!commit) return;
+    var v=teamInp.value.trim();
+    if(v===customName()) return;
+    teamNames[team-1]=v;
+    try{ localStorage.setItem(NAMES_KEY,JSON.stringify(teamNames)); }catch(e){}
+    syncTeams(); toast(v?"Tým přejmenován na "+v:"Název týmu odebrán");
+  }
+  renameBtn.addEventListener("click",function(){
+    renaming=true; teamInp.value=customName();
+    teamSel.hidden=true; renameBtn.hidden=true; teamInp.hidden=false;
+    teamInp.focus(); teamInp.select();
+  });
+  teamInp.addEventListener("blur",function(){ endRename(true); });
+  teamInp.addEventListener("keydown",function(e){
+    if(e.key!=="Enter" && e.key!=="Escape") return;
+    e.preventDefault(); endRename(e.key==="Enter"); renameBtn.focus();
   });
 
   /* ---------- drag and drop (myš i dotyk) ---------- */
@@ -565,13 +680,17 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
     var m=state.meta, out=[];
     if(m.opp.trim()) out.push("Soupeř: "+m.opp.trim());
     if(m.date) out.push("Datum: "+fmtDate(m.date));
+    var tm=[];
+    if(m.meet) tm.push("Sraz: "+m.meet);
+    if(m.time) tm.push("Začátek: "+m.time);
+    if(tm.length) out.push(tm.join("  ·  "));
     if(m.place.trim()) out.push("Místo: "+m.place.trim());
     return out;
   }
 
   /* ---------- kopírovat jako text ---------- */
   function buildText(){
-    var lines=["NOMINACE – BK VIVIDBOOKS Pardubice"].concat(metaLines());
+    var lines=["NOMINACE"+(customName()?" "+customName():"")+" – BK VIVIDBOOKS Pardubice"].concat(metaLines());
     lines.push("");
     for(var i=0;i<TOP;i++){
       var s=state.slots[i];
@@ -592,7 +711,8 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
   }
   document.getElementById("btnCopy").addEventListener("click",function(){
     var text=buildText();
-    var done=function(ok){ toast(ok?"Nominace zkopírována":"Kopírování se nepovedlo"); };
+    var warn=exportWarnings();
+    var done=function(ok){ toast(!ok?"Kopírování se nepovedlo":(warn.length?"Zkopírováno. Pozor: "+warn[0]+(warn.length>1?" (a další: "+(warn.length-1)+")":""):"Nominace zkopírována")); };
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallbackCopy(text));});
     } else done(fallbackCopy(text));
@@ -620,7 +740,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
   }
   function renderPng(){
     var W=1080, SC=2, ROW=66, STEP=76, FOOT=70;
-    var ml=metaLines().slice(0,3), m=ml.length;
+    var ml=metaLines(), m=ml.length;
     /* výška textového bloku hlavičky: od horní hrany velkých písmen po spodek posledního řádku */
     var blockH=47+46+(m?46+34*(m-1):0)+2;
     var HEAD=Math.max(230,blockH+2*48);
@@ -639,7 +759,10 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
     if(logoImg.complete && logoImg.naturalWidth){ ctx.drawImage(logoImg,LX,(HEAD-200)/2,350,200); }
     var y0=(HEAD-blockH)/2, yT=y0+47, yS=yT+46, yM=yS+46;
     ctx.textBaseline="alphabetic"; ctx.fillStyle="#E30713";
-    ctx.font="italic 900 66px "+FONT; ctx.fillText("NOMINACE",TX,yT);
+    var head="NOMINACE"+(customName()?" "+customName():""), hs=66;
+    ctx.font="italic 900 "+hs+"px "+FONT;
+    while(ctx.measureText(head).width>W-TX-40 && hs>38){ hs--; ctx.font="italic 900 "+hs+"px "+FONT; }
+    ctx.fillText(fit(ctx,head,W-TX-40),TX,yT);
     ctx.fillStyle="#1A1A1A";
     var sub="NA UTKÁNÍ  ·  BK VIVIDBOOKS PARDUBICE", fs=34;
     ctx.font="italic 900 "+fs+"px "+FONT;
@@ -692,7 +815,12 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
   document.getElementById("btnPng").addEventListener("click",function(){
     var open=function(){
       curCanvas=renderPng();
-      curName="nominace"+(state.meta.date?"-"+state.meta.date:"")+".png";
+      var warn=exportWarnings(), list=document.getElementById("modalWarnList");
+      list.textContent="";
+      warn.forEach(function(w){ var li=document.createElement("li"); li.textContent=w; list.appendChild(li); });
+      document.getElementById("modalWarn").hidden=!warn.length;
+      var slug=customName().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+      curName="nominace"+(slug?"-"+slug:"")+(state.meta.date?"-"+state.meta.date:"")+".png";
       showPreview(curCanvas.toDataURL("image/png"));
     };
     if(logoImg.complete) open(); else logoImg.onload=open;
@@ -773,9 +901,68 @@ main{max-width:1100px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dir
       clearT=setTimeout(disarm,3500); return;
     }
     clearTimeout(clearT); disarm();
-    state=blank(); save(); syncDom(); syncMeta(); toast("Vše vymazáno");
+    var before=JSON.stringify(state);
+    state=blank(); save(); syncDom(); syncMeta();
+    toast("Vše vymazáno",function(){ state=JSON.parse(before); save(); syncDom(); syncMeta(); toast("Vráceno zpět"); });
   });
   function disarm(){ clearBtn.classList.remove("armed"); clearBtn.textContent="Vymazat vše"; }
+
+  /* ---------- nový zápas: smaže jen údaje o utkání ---------- */
+  document.getElementById("btnNew").addEventListener("click",function(){
+    if(!metaIds.some(function(id){ return state.meta[id]; })){ toast("Údaje o utkání jsou prázdné"); return; }
+    var before=state.meta;
+    state.meta=blankMeta(); save(); syncMeta();
+    toast("Údaje o utkání vymazány, hráči zůstali",function(){ state.meta=before; save(); syncMeta(); toast("Vráceno zpět"); });
+  });
+
+  /* ---------- záloha všech týmů do souboru a zpět ---------- */
+  document.getElementById("btnBackup").addEventListener("click",function(){
+    var teams={};
+    for(var t=1;t<=TEAMS;t++){ var s=t===team?state:loadTeam(t); if(s) teams[t]=s; }
+    var d=new Date(), p2=function(n){ return ("0"+n).slice(-2); };
+    var data={app:"bkp-nominace",version:1,names:teamNames,teams:teams};
+    saveBlob(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),
+      "nominace-zaloha-"+d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+".json");
+  });
+  function reloadAll(){ teamNames=loadNames(); state=load()||blank(); syncTeams(); syncDom(); syncMeta(); }
+  function writeRaw(raw){
+    Object.keys(raw).forEach(function(k){ if(raw[k]===null) localStorage.removeItem(k); else localStorage.setItem(k,raw[k]); });
+  }
+  function restore(text){
+    var data=null, next={}, before={}, names=teamNames.slice(), found=0;
+    try{ data=JSON.parse(text); }catch(e){}
+    if(!data || data.app!=="bkp-nominace" || !data.teams){ toast("Tohle není soubor se zálohou nominace."); return; }
+    for(var t=1;t<=TEAMS;t++){
+      var s=normalize(data.teams[t]);
+      if(s){ next[keyFor(t)]=JSON.stringify(s); found++; }
+      var nm=Array.isArray(data.names)?str(data.names[t-1],24).trim():"";
+      if(s||nm) names[t-1]=nm;
+    }
+    if(!found){ toast("Záloha neobsahuje žádná platná data."); return; }
+    next[NAMES_KEY]=JSON.stringify(names);
+    save();
+    try{
+      Object.keys(next).forEach(function(k){ before[k]=localStorage.getItem(k); });
+      writeRaw(next);
+    }catch(e){
+      try{ writeRaw(before); }catch(e2){}
+      toast("Zálohu se nepodařilo uložit do prohlížeče."); return;
+    }
+    clearTimeout(clearT); disarm(); reloadAll();
+    toast("Záloha načtena (týmů: "+found+")",function(){
+      try{ writeRaw(before); }catch(e){ toast("Vrácení se nepovedlo."); return; }
+      reloadAll(); toast("Vráceno zpět");
+    });
+  }
+  var fileInp=document.getElementById("fileRestore");
+  document.getElementById("btnRestore").addEventListener("click",function(){ fileInp.click(); });
+  fileInp.addEventListener("change",function(){
+    var f=fileInp.files[0]; if(!f) return;
+    var rd=new FileReader();
+    rd.onload=function(){ restore(String(rd.result)); };
+    rd.onerror=function(){ toast("Soubor se nepodařilo přečíst."); };
+    rd.readAsText(f); fileInp.value="";
+  });
 })();
 </script>
 </body>
